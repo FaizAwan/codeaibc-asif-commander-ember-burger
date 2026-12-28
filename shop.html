@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order | COMMANDER EMBER Burger</title><meta name="description" content="Order flame-grilled COMMANDER EMBER burgers, loaded fries and wings on WhatsApp. Open till 3 am.">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header class="nav"><a class="brand" href="index.html">🔥 COMMANDER <span>EMBER</span> Burger</a><nav><a href="index.html#menu">Menu</a><a href="index.html#posters">Posters</a><a href="index.html#deals">Deals</a><a href="index.html#visit">Visit</a></nav><a class="btn" href="index.html">Home</a></header>
+<section class="banner poster-cover"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=1600&q=80&auto=format&fit=crop" alt="COMMANDER EMBER burger poster cover"><div><p class="kicker">POSTER COVER • ORDER</p><h2>ORDER EMBER,<br>EAT LIKE A COMMANDER.</h2><p>Add items, fill in your details and send — your order opens in WhatsApp, ready to send.</p></div></section>
+<section class="wrap"><h2>Quick Add</h2><div class="grid" id="items"></div>
+<h2 style="margin-top:3rem">Your Order</h2><div id="lines"></div><p><strong>Total: <span id="total">Rs 0</span></strong></p>
+<form class="form" onsubmit="send(event)"><label>Name<input id="nm" required autocomplete="name"></label><label>Phone<input id="ph" required autocomplete="tel"></label><label>Address<textarea id="ad" required></textarea></label><label>Notes<textarea id="nt" placeholder="Less spicy, extra cheese…"></textarea></label><button class="btn big" type="submit">Send Order on WhatsApp</button></form></section>
+<footer>🔥 COMMANDER EMBER Burger, Karachi • Open daily 11 am – 3 am • <a href="index.html">Home</a></footer>
+<script>
+const MENU=[['Ember Smash Burger',890,'photo-1568901346375-23c9450c58cd'],['Commander Stack',1290,'photo-1550547660-d9450f859349'],['Loaded Fries',690,'photo-1573080496219-bb080dd4f877'],['Hot Wings (8 pcs)',990,'photo-1527477396000-e27163b481c2'],['Chicken Wrap',750,'photo-1626700051175-6818013e1d4f'],['Soft Drink 500ml',180,'photo-1581636625402-29b2a704ef13']];
+let cart=JSON.parse(localStorage.getItem('emberCart')||'[]');
+items.innerHTML=MENU.map(m=>`<article class="card"><img src="https://images.unsplash.com/${m[2]}?w=800&q=80&auto=format&fit=crop" alt="${m[0]}"><h3>${m[0]}</h3><b>Rs ${m[1].toLocaleString()}</b><button class="btn" onclick="add('${m[0]}',${m[1]})">Add</button></article>`).join('');
+function add(n,p){let i=cart.find(x=>x.n==n);i?i.q++:cart.push({n,p,q:1});save()}
+function save(){localStorage.setItem('emberCart',JSON.stringify(cart));render()}
+function render(){let t=cart.reduce((a,x)=>a+x.p*x.q,0);total.textContent='Rs '+t.toLocaleString();lines.innerHTML=cart.length?cart.map((x,i)=>`<div class="line"><span>${x.n} × ${x.q}</span><span>Rs ${(x.p*x.q).toLocaleString()} <button onclick="cart.splice(${i},1);save()">✕</button></span></div>`).join(''):'<p class="muted">Your cart is empty — add something flame-grilled above or from the menu.</p>'}
+function send(e){e.preventDefault();let t=cart.reduce((a,x)=>a+x.p*x.q,0);let msg='Assalamualaikum COMMANDER EMBER Burger, my order:\n'+cart.map(x=>x.n+' x'+x.q+' - Rs '+(x.p*x.q)).join('\n')+'\nTotal: Rs '+t+'\nName: '+nm.value+'\nPhone: '+ph.value+'\nAddress: '+ad.value+(nt.value?'\nNotes: '+nt.value:'');window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}
+render();
+</script></body></html>
