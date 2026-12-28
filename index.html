@@ -1,49 +1,813 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>COMMANDER EMBER Burger | Exploded, Assembled, Sauced</title>
-<meta name="description" content="COMMANDER EMBER Burger on pure black: exploded burger layers float, fall and assemble as you scroll, ember sauce pours from the top. Menu, cart and WhatsApp ordering.">
-<link rel="stylesheet" href="styles.css"></head><body>
-<header class="nav"><a class="brand" href="index.html">🔥 COMMANDER <span>EMBER</span> Burger</a><nav><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#faq">FAQ</a><a href="#visit">Visit</a></nav><button class="cartbtn" onclick="toggleCart()">Cart <b id="count">0</b></button><a class="btn" href="shop.html">Order Now</a></header>
-<section class="stage-wrap" id="stageWrap"><div class="stage">
-<div class="sauce-stream" id="sauceStream"></div><div class="sauce-drop" id="sauceDrop"></div>
-<div class="stage-copy"><p class="kicker">PURE BLACK • EXPLODED • ASSEMBLED BY SCROLL</p><h1>COMMANDER<br><span>EMBER</span><br>BURGER</h1><p id="stageCaption">The layers are floating. Scroll — they fall, top to bottom, and assemble.</p><a class="btn big" href="#menu">Skip to the Menu</a><p class="scroll-hint">↓ scroll to assemble ↓</p></div>
-<div class="burger" id="burger" aria-label="Exploded burger layers that assemble as you scroll">
-<div class="layer" data-from="-300" data-to="0"><div class="shape bun-top"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="tag">Sesame bun</span></div>
-<div class="layer" data-from="-230" data-to="118"><div class="shape lettuce"></div><span class="tag">Lettuce</span></div>
-<div class="layer" data-from="-170" data-to="148"><div class="shape tomato"><i></i><i></i><i></i></div><span class="tag">Tomato</span></div>
-<div class="layer" data-from="-115" data-to="178"><div class="shape cheese"></div><span class="tag">Ember cheese</span></div>
-<div class="layer" data-from="-60" data-to="214"><div class="shape patty"></div><span class="tag">Flame patty</span></div>
-<div class="layer" data-from="-10" data-to="272"><div class="shape bun-bottom"></div><span class="tag">Toasted base</span></div>
-<div class="sauce-pool" id="saucePool"></div><div class="shadow"></div></div>
-<div class="progress"><div id="progressBar"></div></div>
-</div></section>
-<section class="wrap center"><h2>Assembled. Sauced. Yours.</h2><p class="muted">That is exactly how every COMMANDER EMBER burger is built — layer by layer, flame first, ember sauce poured over the top.</p><img class="hero-photo" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80&auto=format&fit=crop" alt="COMMANDER EMBER flame-grilled cheeseburger"><div class="stats"><div><b>4.9★</b><small>12,400+ reviews</small></div><div><b>35 min</b><small>average delivery</small></div><div><b>3 AM</b><small>open late nightly</small></div></div></section>
-<section id="menu" class="wrap"><h2>The Menu</h2><p class="muted">Add to cart, then send your order on WhatsApp. Prices confirmed before delivery.</p><div class="grid" id="items"></div></section>
-<section id="deals" class="wrap"><h2>Deals &amp; Combos</h2><div class="grid">
-<article class="card"><img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=900&q=80&auto=format&fit=crop" alt="Family deal burgers and fries"><h3>Family Ember Deal</h3><p>4 burgers, 2 loaded fries, 4 drinks.</p><b>Rs 3,499</b> <s>Rs 4,200</s><button class="btn" onclick="add('Family Ember Deal',3499)">Add</button></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=900&q=80&auto=format&fit=crop" alt="Loaded fries"><h3>Duo Deal</h3><p>2 Ember Smash, 1 loaded fries, 2 drinks.</p><b>Rs 1,999</b> <s>Rs 2,450</s><button class="btn" onclick="add('Duo Deal',1999)">Add</button></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=900&q=80&auto=format&fit=crop" alt="Hot wings in ember glaze"><h3>Wings Night</h3><p>8 hot wings in ember glaze, every night after 8 pm.</p><b>Rs 990</b><button class="btn" onclick="add('Hot Wings (8 pcs)',990)">Add</button></article></div></section>
-<section class="wrap"><h2>How Ordering Works</h2><div class="steps"><div><b>1</b><h3>Pick your layers</h3><p>Add burgers, fries and wings to your cart.</p></div><div><b>2</b><h3>Send on WhatsApp</h3><p>Your order arrives in our chat, already written out.</p></div><div><b>3</b><h3>We assemble &amp; deliver</h3><p>Hot at your door in about 35 minutes.</p></div></div></section>
-<section id="faq" class="wrap"><h2>Questions</h2><details><summary>Where are you based?</summary><p>Karachi, with delivery across the city. Dine-in, takeaway and late-night window till 3 am.</p></details><details><summary>How do I place an order?</summary><p>Add items to the cart and send the order on WhatsApp, or use the order page.</p></details><details><summary>How can I pay?</summary><p>Cash on delivery, card, or bank transfer — confirmed on WhatsApp.</p></details></section>
-<section id="visit" class="wrap"><div class="cta"><h2>COMMANDER EMBER Burger</h2><p>Karachi • Open daily 11 am – 3 am • Pure black. Pure flame.</p><a class="btn big" href="shop.html">Start an Order</a> <a class="btn ghost big" href="https://wa.me/?text=Assalamualaikum%20COMMANDER%20EMBER%20Burger">Message on WhatsApp</a></div></section>
-<footer>🔥 COMMANDER EMBER Burger, Karachi • <a href="index.html">Home</a> • <a href="shop.html">Order</a> • Photos: Unsplash</footer>
-<aside id="drawer"><button class="close" onclick="toggleCart()">✕</button><h3>Your Cart</h3><div id="lines"></div><p><strong>Total: <span id="total">Rs 0</span></strong></p><a class="btn big" id="wa" href="https://wa.me/" target="_blank">Send Order on WhatsApp</a> <a class="btn ghost" href="shop.html">Checkout Page</a></aside>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>COMMANDER EMBER — Burger</title>
+<meta name="description" content="Commander Ember. Flame-smashed burgers, layer by layer. Commander City.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050403; --bg2:#0b0806; --cream:#f6ead8; --muted:#b8a88f;
+  --amber:#f2b33d; --ember:#ff7a1a; --line:rgba(246,234,216,.14);
+  --card:#100c08;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;min-height:44px}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--amber);color:#140c02}
+
+/* ---------- NAV (reference style) ---------- */
+nav{position:fixed;inset:0 0 auto 0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:18px clamp(16px,4vw,44px);background:linear-gradient(180deg,rgba(5,4,3,.92),rgba(5,4,3,0));}
+.nav-left{display:flex;align-items:center;gap:16px}
+.burger-btn{background:none;border:0;color:var(--cream);width:44px;display:grid;place-items:center}
+.burger-btn span{display:block;width:24px;height:2px;background:var(--cream);margin:3px 0;transition:.3s}
+.nav-brand-small{font-family:Cinzel,serif;font-weight:700;letter-spacing:.14em;font-size:15px;white-space:nowrap}
+.nav-brand-small em{color:var(--amber);font-style:normal}
+.nav-center{font-family:Cinzel,serif;font-weight:700;letter-spacing:.22em;font-size:clamp(15px,2.4vw,24px);text-align:center;white-space:nowrap}
+.nav-center em{color:var(--amber);font-style:normal}
+.nav-right{display:flex;align-items:center;justify-content:flex-end;gap:clamp(14px,2.6vw,34px)}
+.nav-right a{font-size:12px;font-weight:700;letter-spacing:.22em;padding:12px 2px}
+.nav-right a:hover{color:var(--amber)}
+.order-btn{white-space:nowrap;border:1px solid var(--amber);color:var(--amber);border-radius:999px;padding:11px 22px !important;transition:.25s}
+.order-btn:hover{background:var(--amber);color:#140c02 !important}
+.cart-btn{position:relative;background:none;border:0;color:var(--cream);width:44px;display:grid;place-items:center}
+.cart-count{position:absolute;top:2px;right:0;background:var(--ember);color:#fff;font-size:11px;font-weight:800;
+  min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:.25s}
+.cart-count.on{transform:scale(1)}
+.menu-overlay{position:fixed;inset:0;z-index:59;background:rgba(5,4,3,.97);display:grid;place-items:center;
+  opacity:0;visibility:hidden;pointer-events:none;transition:.35s}
+.menu-overlay.open{opacity:1;visibility:visible;pointer-events:auto}
+.menu-overlay div{display:grid;gap:8px;text-align:center}
+.menu-overlay a{font-family:Anton,sans-serif;font-size:clamp(38px,9vw,64px);letter-spacing:.04em;line-height:1.15;padding:6px 20px}
+.menu-overlay a:hover{color:var(--amber)}
+
+/* ---------- HERO : exploded layers, scroll assembles ---------- */
+.hero-scroll{height:540vh;position:relative}
+.sauce-tag{position:absolute;z-index:4;right:6%;top:30%;font-size:11px;font-weight:700;letter-spacing:.24em;
+  color:var(--amber);display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;white-space:nowrap}
+.sauce-tag::before{content:"";width:44px;height:1px;background:linear-gradient(270deg,var(--amber),transparent)}
+.hero-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(ellipse 70% 46% at 50% 62%,rgba(255,122,26,.16),transparent 65%),var(--bg)}
+.hero-word{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:1}
+.hero-word h1{font-family:Anton,sans-serif;font-size:clamp(110px,24vw,340px);line-height:.9;letter-spacing:.02em;
+  color:transparent;-webkit-text-stroke:1.5px rgba(246,234,216,.20);text-align:center;will-change:transform,opacity}
+.hero-word h1 b{display:block;color:rgba(246,234,216,.055);-webkit-text-stroke:0;font-weight:400}
+.burger-stage{position:relative;z-index:2;width:min(520px,94vw,calc((100svh - 170px)*.6667));aspect-ratio:1024/1536;
+  will-change:transform}
+.burger-stage::after{content:"";position:absolute;left:12%;right:12%;bottom:-4%;height:7%;
+  background:radial-gradient(ellipse at center,rgba(255,122,26,.45),transparent 70%);filter:blur(14px);z-index:-1}
+.layer{position:absolute;inset:0;will-change:transform;pointer-events:none}
+.layer img{width:100%;height:100%;object-fit:cover}
+.layer[data-l="bun-top"]{clip-path:inset(4% 0 74% 0);z-index:6;transform-origin:50% 25%}
+.layer[data-l="lettuce"]{clip-path:inset(25.5% 0 61.5% 0);z-index:5;transform-origin:50% 38%}
+.layer[data-l="onion"]{clip-path:inset(37.5% 0 50.5% 0);z-index:4;transform-origin:50% 51%}
+.layer[data-l="pickle"]{clip-path:inset(49% 0 42.5% 0);z-index:3;transform-origin:50% 59%}
+.layer[data-l="patty"]{clip-path:inset(57% 0 21.5% 0);z-index:2;transform-origin:50% 79%}
+.layer[data-l="bun-bottom"]{clip-path:inset(78% 0 5% 0);z-index:1;transform-origin:50% 93%}
+/* sauce, positioned in stage coordinates so it lands exactly on the bun */
+.sauce-cap{position:absolute;z-index:7;left:50%;top:28.6%;width:64%;aspect-ratio:1100/809;
+  pointer-events:none;opacity:0;transform-origin:50% 0;
+  will-change:transform,clip-path,opacity}
+.sauce-cap img,.sauce-stream img{width:100%;height:100%;object-fit:fill}
+.sauce-stream{position:absolute;z-index:8;left:50%;bottom:66.5%;width:16.5%;height:74%;
+  pointer-events:none;opacity:0;transform-origin:50% 0;
+  will-change:transform,opacity}
+.sauce-drop{position:absolute;z-index:8;left:50%;top:30%;width:4.6%;aspect-ratio:1;border-radius:50% 50% 55% 55%;
+  background:radial-gradient(circle at 35% 30%,#ffd27a,#ff8a00 55%,#e85d04);pointer-events:none;opacity:0;
+  will-change:transform,opacity}
+.splash-dot{position:absolute;z-index:8;left:50%;top:31.5%;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 35% 30%,#ffd27a,#ff8a00 60%,#e85d04);will-change:transform,opacity}
+.impact-ring{position:absolute;z-index:0;left:50%;top:90.5%;width:72%;height:5.5%;border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at center,rgba(255,138,0,.5),rgba(255,122,26,.16) 55%,transparent 72%);
+  will-change:transform,opacity}
+.layer-tag{position:absolute;z-index:3;font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--muted);
+  display:flex;align-items:center;gap:10px;white-space:nowrap;transition:opacity .2s;pointer-events:none}
+.layer-tag::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,var(--amber),transparent)}
+.layer-tag.r{flex-direction:row-reverse}
+.layer-tag.r::after{background:linear-gradient(270deg,var(--amber),transparent)}
+.hero-copy{text-shadow:0 2px 24px rgba(0,0,0,.9),0 1px 6px rgba(0,0,0,.9);position:absolute;z-index:4;left:0;right:0;bottom:12.5svh;text-align:center;padding:0 20px;pointer-events:none}
+.hero-copy .kicker{font-size:12px;font-weight:800;letter-spacing:.34em;color:var(--amber)}
+.hero-copy h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(40px,8.5vw,92px);line-height:.98;margin-top:10px;letter-spacing:.01em}
+.hero-copy h2 em{color:var(--amber);font-style:normal}
+.hero-copy p{color:var(--muted);margin:14px auto 0;max-width:520px;line-height:1.6;font-size:15px}
+.hero-cta{position:absolute;z-index:5;left:0;right:0;bottom:4.5svh;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:15px 30px;
+  font-weight:800;letter-spacing:.14em;font-size:13px;border:1px solid var(--amber);transition:.25s;min-height:50px}
+.btn-solid{background:var(--amber);color:#140c02}
+.btn-solid:hover{background:var(--ember);border-color:var(--ember);color:#fff}
+.btn-ghost{background:rgba(5,4,3,.55);color:var(--cream);border-color:var(--line);backdrop-filter:blur(6px)}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
+.scroll-hint{position:absolute;z-index:5;bottom:26px;left:50%;transform:translateX(-50%);text-align:center;
+  font-size:10px;font-weight:800;letter-spacing:.34em;color:var(--muted)}
+.scroll-hint .dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.scroll-hint .dots i{width:26px;height:3px;border-radius:2px;background:rgba(246,234,216,.22);display:block}
+.scroll-hint .dots i.on{background:var(--amber)}
+.ember-dot{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffd27a,#ff7a1a 70%,transparent);
+  opacity:0;pointer-events:none;z-index:2;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}12%{opacity:.9}100%{transform:translateY(-46svh) translateX(24px);opacity:0}}
+
+/* ---------- MARQUEE ---------- */
+.marquee{border-block:1px solid var(--line);padding:18px 0;overflow:hidden;background:var(--bg2)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:slide 26s linear infinite}
+.marquee-track span{font-family:Anton,sans-serif;font-size:clamp(26px,4.5vw,44px);letter-spacing:.05em;padding:0 26px;white-space:nowrap}
+.marquee-track span em{color:var(--amber);font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- SECTIONS ---------- */
+section{padding:clamp(70px,11vw,130px) clamp(18px,5vw,64px);max-width:1320px;margin:0 auto}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(34px,5vw,56px)}
+.sec-head .kicker{font-size:12px;font-weight:800;letter-spacing:.34em;color:var(--amber)}
+.sec-head h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(44px,8vw,96px);line-height:.95;margin-top:10px}
+.sec-head h2 em{color:var(--amber);font-style:normal}
+.sec-head p{color:var(--muted);max-width:380px;line-height:1.65}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* menu cards */
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:radial-gradient(ellipse 90% 60% at 50% 30%,rgba(255,122,26,.12),transparent 65%),var(--card);
+  border:1px solid var(--line);border-radius:26px;padding:26px;overflow:hidden;position:relative;transition:border-color .3s,transform .3s}
+.card:hover{border-color:rgba(242,179,61,.55);transform:translateY(-5px)}
+.card .tag{position:absolute;top:20px;left:20px;z-index:2;background:var(--amber);color:#140c02;font-size:10px;
+  font-weight:800;letter-spacing:.2em;padding:7px 12px;border-radius:999px}
+.card img{width:100%;aspect-ratio:1;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.06) rotate(-1.5deg)}
+.card h3{font-family:Anton,sans-serif;font-weight:400;font-size:30px;letter-spacing:.03em;margin-top:8px}
+.card p{color:var(--muted);line-height:1.6;font-size:14px;margin:10px 0 20px;min-height:66px}
+.card-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.price{font-family:Anton,sans-serif;font-size:26px;color:var(--amber)}
+.price small{font-size:13px;color:var(--muted);font-family:Archivo}
+.add-btn{background:var(--cream);color:#140c02;border:0;border-radius:999px;padding:13px 24px;font-weight:800;
+  letter-spacing:.1em;font-size:12px;transition:.25s}
+.add-btn:hover{background:var(--amber)}
+.add-btn:active{transform:scale(.96)}
+
+/* builder */
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center;
+  background:radial-gradient(ellipse 70% 60% at 25% 55%,rgba(255,122,26,.14),transparent 65%),var(--bg2);
+  border:1px solid var(--line);border-radius:32px;padding:clamp(26px,4.5vw,54px)}
+.build-stage{position:relative;width:min(400px,86vw);aspect-ratio:1024/1536;margin:0 auto}
+.build-stage .layer{transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.build-stage .layer.off{opacity:0;transform:translateY(-26px) scale(.96) !important}
+.opt-group{margin-bottom:24px}
+.opt-group h4{font-size:11px;font-weight:800;letter-spacing:.3em;color:var(--muted);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:transparent;border:1px solid var(--line);color:var(--cream);border-radius:999px;
+  padding:12px 20px;font-weight:700;font-size:14px;transition:.25s;min-height:46px}
+.chip small{color:var(--amber);font-weight:800;margin-left:6px}
+.chip.on{background:var(--amber);border-color:var(--amber);color:#140c02}
+.chip.on small{color:#140c02}
+.build-total{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  border-top:1px solid var(--line);padding-top:22px;margin-top:6px}
+.build-total .price{font-size:38px}
+
+/* sides & drinks */
+.list-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 44px}
+.list-item{display:flex;align-items:center;gap:18px;padding:18px 4px;border-bottom:1px solid var(--line)}
+.list-item img{width:76px;height:76px;object-fit:contain;border-radius:16px;flex:none}
+.list-item .thumb{width:76px;height:76px;flex:none;display:grid;place-items:center;font-family:Anton,sans-serif;
+  font-size:26px;color:var(--amber);border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.list-item h3{font-size:18px;font-weight:800}
+.list-item p{color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:4px}
+.list-item .sp{flex:1}
+.list-item .price{font-size:21px;white-space:nowrap}
+.plus-btn{width:46px;height:46px;flex:none;border-radius:50%;border:1px solid var(--amber);background:transparent;
+  color:var(--amber);font-size:22px;line-height:1;transition:.25s;display:grid;place-items:center}
+.plus-btn:hover{background:var(--amber);color:#140c02}
+
+/* story */
+.story{text-align:center;max-width:980px}
+.story .big{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(40px,7.6vw,88px);line-height:1.02}
+.story .big em{color:var(--amber);font-style:normal}
+.story p{color:var(--muted);line-height:1.75;max-width:640px;margin:26px auto 0;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.stat{border:1px solid var(--line);border-radius:22px;padding:28px 16px;background:var(--card)}
+.stat b{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(34px,5vw,52px);color:var(--amber);display:block}
+.stat span{font-size:11px;font-weight:800;letter-spacing:.26em;color:var(--muted)}
+
+/* visit / footer */
+.visit{background:radial-gradient(ellipse 70% 80% at 50% 110%,rgba(255,122,26,.2),transparent 65%),var(--bg2);
+  border-top:1px solid var(--line);text-align:center;padding:clamp(70px,10vw,120px) 20px calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.visit h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(46px,9vw,110px);line-height:.95}
+.visit h2 em{color:var(--amber);font-style:normal}
+.visit p{color:var(--muted);line-height:1.7;margin:20px auto 32px;max-width:520px}
+.visit .meta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:38px}
+.visit .meta span{border:1px solid var(--line);border-radius:999px;padding:11px 20px;font-size:13px;font-weight:700}
+footer{border-top:1px solid var(--line);padding:28px clamp(18px,5vw,64px) calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;max-width:1320px;margin:0 auto}
+footer .fbrand{font-family:Cinzel,serif;font-weight:700;letter-spacing:.18em;color:var(--cream)}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.66);backdrop-filter:blur(3px);z-index:70;opacity:0;pointer-events:none;transition:.3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(430px,94vw);background:#0d0906;
+  border-left:1px solid var(--line);visibility:hidden;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s;
+  display:flex;flex-direction:column;padding:26px 24px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.drawer.open{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.drawer-head h3{font-family:Anton,sans-serif;font-weight:400;font-size:32px;letter-spacing:.03em}
+.close-btn{background:none;border:1px solid var(--line);color:var(--cream);width:44px;height:44px;border-radius:50%;font-size:18px}
+.cart-items{flex:1;overflow-y:auto;padding:14px 0}
+.cart-empty{color:var(--muted);text-align:center;padding:60px 10px;line-height:1.7}
+.cart-line{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.cart-line h4{font-size:15px;font-weight:800}
+.cart-line .unit{color:var(--muted);font-size:12.5px;margin-top:3px}
+.qty{display:flex;align-items:center;gap:4px;margin-left:auto}
+.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--cream);font-size:17px}
+.qty b{min-width:26px;text-align:center}
+.cart-line .line-total{font-family:Anton,sans-serif;color:var(--amber);min-width:74px;text-align:right}
+.drawer-foot{border-top:1px solid var(--line);padding-top:18px}
+.drawer-foot .row{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:8px}
+.drawer-foot .row.grand{color:var(--cream);font-size:17px;font-weight:800;margin:12px 0 18px}
+.drawer-foot .row.grand b{font-family:Anton,sans-serif;font-weight:400;font-size:28px;color:var(--amber)}
+.drawer-foot .btn{width:100%}
+.order-done{display:none;text-align:center;padding:26px 6px 8px}
+.order-done .flame{font-size:44px}
+.order-done h4{font-family:Anton,sans-serif;font-weight:400;font-size:30px;margin:12px 0 8px}
+.order-done p{color:var(--muted);line-height:1.65;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,90px);z-index:80;background:var(--amber);color:#140c02;font-weight:800;font-size:14px;
+  padding:15px 26px;border-radius:999px;transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 18px 44px rgba(0,0,0,.55);
+  max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+@media(max-width:900px){
+  .menu-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+  .card p{min-height:0}
+  .builder{grid-template-columns:1fr}
+  .list-grid{grid-template-columns:1fr}
+  .nav-right a:not(.order-btn){display:none}
+  .nav-brand-small{display:none}
+  .layer-tag,.sauce-tag{display:none}
+  .stats{grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .stat{padding:20px 8px}
+}
+@media(max-width:520px){
+  nav{padding:14px 14px}
+  .nav-center{font-size:12px;letter-spacing:.08em;padding:0 6px}
+  .nav-right{gap:8px}
+  .cart-btn{width:38px}
+  .burger-btn{width:38px}
+  .order-btn{padding:10px 11px !important;font-size:10px !important;letter-spacing:.1em}
+  .hero-copy{bottom:13svh}
+  .hero-cta{bottom:5.5svh}
+  .scroll-hint{display:none}
+  .list-item img,.list-item .thumb{width:60px;height:60px}
+}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track,.ember-dot{animation:none}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <button class="burger-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <a class="nav-brand-small" href="#top">COMMANDER <em>EMBER</em></a>
+  </div>
+  <a class="nav-center" href="#top">EMBER <em>&amp;</em> BUN</a>
+  <div class="nav-right">
+    <a href="#burgers">BURGERS</a>
+    <a href="#sides">SIDES</a>
+    <a href="#drinks">DRINKS</a>
+    <a class="order-btn" href="#burgers">ORDER NOW</a>
+    <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<div class="menu-overlay" id="menuOverlay" inert>
+  <div>
+    <a href="#burgers">BURGERS</a>
+    <a href="#builder">BUILD YOURS</a>
+    <a href="#sides">SIDES</a>
+    <a href="#drinks">DRINKS</a>
+    <a href="#visit">VISIT US</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero-scroll" id="top">
+  <div class="hero-sticky" id="heroSticky">
+    <div class="hero-word" id="heroWord"><h1>EMBER<b>BURGER</b></h1></div>
+
+    <div class="burger-stage" id="burgerStage" role="img" aria-label="Exploded layers of a Commander Ember smash burger floating on black">
+      <div class="layer" data-l="bun-top"><img src="__IMG0__" alt=""></div>
+      <div class="layer" data-l="lettuce"><img src="__IMG1__" alt=""></div>
+      <div class="layer" data-l="onion"><img src="__IMG2__" alt=""></div>
+      <div class="layer" data-l="pickle"><img src="__IMG3__" alt=""></div>
+      <div class="layer" data-l="patty"><img src="__IMG4__" alt=""></div>
+      <div class="layer" data-l="bun-bottom"><img src="__IMG5__" alt=""></div>
+      <div class="impact-ring" id="impactRing"></div>
+      <div class="sauce-cap" id="sauceCap"><img src="__IMG6__" alt=""></div>
+      <div class="sauce-stream" id="sauceStream"><img src="__IMG7__" alt=""></div>
+      <div class="sauce-drop" id="sauceDrop"></div>
+    </div>
+
+    <div class="sauce-tag" id="sauceTag">EMBER CHEESE SAUCE</div>
+
+    <div class="layer-tag" data-for="bun-top" style="left:6%;top:29%">BRIOCHE BUN</div>
+    <div class="layer-tag r" data-for="lettuce" style="right:6%;top:38%">FRESH LETTUCE</div>
+    <div class="layer-tag" data-for="onion" style="left:6%;top:45%">ONION &amp; TOMATO</div>
+    <div class="layer-tag r" data-for="pickle" style="right:6%;top:50%">PICKLES</div>
+    <div class="layer-tag" data-for="patty" style="left:6%;top:58%">SMASHED PATTY · CHEDDAR</div>
+
+    <div class="hero-copy" id="heroCopy">
+      <div class="kicker">COMMANDER CITY · FLAME SMASHED</div>
+      <h2>TASTE THE <em>FIRE.</em></h2>
+      <p>Every layer earns its place. Smashed on a screaming-hot grill, stacked to order, gone in minutes.</p>
+    </div>
+    <div class="hero-cta" id="heroCta" inert>
+      <a class="btn btn-solid" href="#burgers">ORDER NOW</a>
+      <a class="btn btn-ghost" href="#builder">BUILD YOUR BURGER</a>
+    </div>
+
+    <div class="scroll-hint" id="scrollHint"><span id="hintText">SCROLL — WATCH IT FALL</span>
+      <div class="dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<!-- BURGERS -->
+<section id="burgers">
+  <div class="sec-head reveal">
+    <div><div class="kicker">THE LINE-UP</div><h2>BUR<em>GERS</em></h2></div>
+    <p>Three signatures, zero shortcuts. Demo prices — final menu pricing at the counter.</p>
+  </div>
+  <div class="menu-grid">
+    <article class="card reveal">
+      <span class="tag">SIGNATURE</span>
+      <img src="__IMG8__" alt="Double smashed beef cheeseburger with melted cheddar" loading="lazy">
+      <h3>COMMANDER DOUBLE SMASH</h3>
+      <p>Two flame-smashed patties, double cheddar, pickles, tomato, lettuce and ember sauce in a toasted brioche.</p>
+      <div class="card-row"><span class="price"><small>Rs </small>899</span>
+      <button class="add-btn" data-add="Commander Double Smash" data-price="899">ADD +</button></div>
+    </article>
+    <article class="card reveal">
+      <span class="tag">CRISPY</span>
+      <img src="__IMG9__" alt="Crispy fried chicken burger with lettuce and sauce" loading="lazy">
+      <h3>EMBER CRISPY CHICKEN</h3>
+      <p>Buttermilk-fried chicken thigh, crunchy coating, cheddar, lettuce and garlic ember mayo.</p>
+      <div class="card-row"><span class="price"><small>Rs </small>749</span>
+      <button class="add-btn" data-add="Ember Crispy Chicken" data-price="749">ADD +</button></div>
+    </article>
+    <article class="card reveal">
+      <span class="tag">LOADED</span>
+      <img src="__IMG10__" alt="Loaded cheese fries with jalapeños" loading="lazy">
+      <h3>EMBER LOADED FRIES</h3>
+      <p>Golden fries drowned in cheese sauce, jalapeños, herbs and a smoky ember crumble.</p>
+      <div class="card-row"><span class="price"><small>Rs </small>549</span>
+      <button class="add-btn" data-add="Ember Loaded Fries" data-price="549">ADD +</button></div>
+    </article>
+  </div>
+</section>
+
+<!-- BUILDER -->
+<section id="builder" style="padding-top:0">
+  <div class="sec-head reveal">
+    <div><div class="kicker">YOUR STACK, YOUR RULES</div><h2>BUILD <em>YOURS</em></h2></div>
+    <p>Tap the layers on or off and watch your burger rebuild itself. Price updates live.</p>
+  </div>
+  <div class="builder reveal">
+    <div class="build-stage" id="buildStage" role="img" aria-label="Your custom burger stack">
+      <div class="layer" data-l="bun-top"><img src="__IMG0__" alt=""></div>
+      <div class="layer" data-l="lettuce" data-build="lettuce"><img src="__IMG1__" alt=""></div>
+      <div class="layer" data-l="onion" data-build="onion"><img src="__IMG2__" alt=""></div>
+      <div class="layer" data-l="pickle" data-build="pickle"><img src="__IMG3__" alt=""></div>
+      <div class="layer" data-l="patty"><img src="__IMG4__" alt=""></div>
+      <div class="layer" data-l="bun-bottom"><img src="__IMG5__" alt=""></div>
+    </div>
+    <div>
+      <div class="opt-group"><h4>PATTY</h4><div class="chips" id="pattyChips">
+        <button class="chip on" data-name="Single Smash" data-price="649">Single Smash<small>Rs 649</small></button>
+        <button class="chip" data-name="Double Smash" data-price="899">Double Smash<small>Rs 899</small></button>
+        <button class="chip" data-name="Crispy Chicken" data-price="749">Crispy Chicken<small>Rs 749</small></button>
+      </div></div>
+      <div class="opt-group"><h4>LAYERS</h4><div class="chips" id="layerChips">
+        <button class="chip on" data-layer="lettuce" data-price="0">Lettuce</button>
+        <button class="chip on" data-layer="onion" data-price="0">Onion &amp; Tomato</button>
+        <button class="chip on" data-layer="pickle" data-price="60">Pickles<small>+60</small></button>
+      </div></div>
+      <div class="opt-group"><h4>EXTRAS</h4><div class="chips" id="extraChips">
+        <button class="chip" data-extra="Extra Cheddar" data-price="120">Extra Cheddar<small>+120</small></button>
+        <button class="chip" data-extra="Jalapeños" data-price="80">Jalapeños<small>+80</small></button>
+        <button class="chip" data-extra="Ember Sauce" data-price="70">Ember Sauce<small>+70</small></button>
+        <button class="chip" data-extra="Fried Egg" data-price="100">Fried Egg<small>+100</small></button>
+      </div></div>
+      <div class="build-total">
+        <div><div style="font-size:11px;font-weight:800;letter-spacing:.3em;color:var(--muted)">YOUR BURGER</div>
+        <span class="price"><small>Rs </small><span id="buildPrice">709</span></span></div>
+        <button class="btn btn-solid" id="addCustom">ADD TO CART</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIDES + DRINKS -->
+<section id="sides" style="padding-top:0">
+  <div class="sec-head reveal">
+    <div><div class="kicker">ON THE SIDE</div><h2>SIDES <em>&amp;</em> DRINKS</h2></div>
+    <p>Hot, crispy, ice-cold — the supporting cast that steals scenes.</p>
+  </div>
+  <div class="list-grid" id="sidesList"></div>
+  <div id="drinks" style="height:1px"></div>
+  <div class="list-grid" id="drinksList" style="margin-top:14px"></div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <div class="reveal">
+    <div class="big">SMASHED HARD.<br>STACKED HIGH.<br><em>GONE FAST.</em></div>
+    <p>Commander Ember is Commander City's flame-first burger joint. Patties hit the grill and get smashed thin for maximum crust, buns are toasted in butter, and every layer you saw floating above lands exactly where it belongs.</p>
+    <div class="stats">
+      <div class="stat"><b>90s</b><span>GRILL TO STACK</span></div>
+      <div class="stat"><b>6</b><span>LAYERS, NO FILLER</span></div>
+      <div class="stat"><b>7</b><span>DAYS A WEEK</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<div class="visit" id="visit">
+  <h2>COME <em>HUNGRY.</em></h2>
+  <p>Find us in the heart of Commander City. Walk in, watch the smash, leave with fire on your taste buds.</p>
+  <div class="meta">
+    <span>Commander City</span><span>Open Daily · 12 PM – 2 AM</span><span>Dine-in · Takeaway</span>
+  </div>
+  <a class="btn btn-solid" href="#burgers">SEE THE MENU</a>
+</div>
+
+<footer>
+  <span class="fbrand">COMMANDER EMBER</span>
+  <span>Ember &amp; Bun · Commander City</span>
+  <span>Demo menu prices</span>
+</footer>
+
+<!-- CART -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your cart" inert>
+  <div class="drawer-head"><h3>YOUR ORDER</h3>
+    <button class="close-btn" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="order-done" id="orderDone">
+    <div class="flame">🔥</div>
+    <h4>ORDER ON THE GRILL</h4>
+    <p id="orderDoneText">Your stack is being smashed. Show this screen at the counter.</p>
+  </div>
+  <div class="drawer-foot" id="drawerFoot">
+    <div class="row"><span>Subtotal</span><span id="subTotal">Rs 0</span></div>
+    <div class="row"><span>Tax (demo)</span><span id="taxTotal">Rs 0</span></div>
+    <div class="row grand"><span>Total</span><b id="grandTotal">Rs 0</b></div>
+    <button class="btn btn-solid" id="placeOrder">PLACE ORDER</button>
+    <button class="btn btn-ghost" id="copyOrder" style="width:100%;margin-top:10px">COPY ORDER</button>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
 <script>
-const MENU=[['Ember Smash Burger',890,'photo-1568901346375-23c9450c58cd','Double smashed beef, ember sauce, pickles'],['Commander Stack',1290,'photo-1550547660-d9450f859349','Triple beef, triple cheese, smoked mayo'],['Zinger Ember',1050,'photo-1606755962773-d324e0a13086','Crispy chicken, chilli glaze, slaw'],['Classic Cheeseburger',790,'photo-1553979459-d2229ba7433b','Beef, cheddar, lettuce, tomato'],['Loaded Fries',690,'photo-1573080496219-bb080dd4f877','Cheese sauce, jalapeños, ember dust'],['Hot Wings (8 pcs)',990,'photo-1527477396000-e27163b481c2','Ember glaze, ranch dip'],['Chicken Wrap',750,'photo-1626700051175-6818013e1d4f','Grilled chicken, garlic sauce, fries inside'],['Thick Shake',549,'photo-1572490122747-3968b75cc699','Vanilla, chocolate or strawberry'],['Soft Drink 500ml',180,'photo-1581636625402-29b2a704ef13','Chilled, your choice']];
-let cart=JSON.parse(localStorage.getItem('emberCart')||'[]');
-document.getElementById('items').innerHTML=MENU.map(m=>`<article class="card"><img src="https://images.unsplash.com/${m[2]}?w=800&q=80&auto=format&fit=crop" alt="${m[0]}"><h3>${m[0]}</h3><p>${m[3]}</p><b>Rs ${m[1].toLocaleString()}</b><button class="btn" onclick="add('${m[0]}',${m[1]})">Add</button></article>`).join('');
-function add(n,p){let i=cart.find(x=>x.n==n);i?i.q++:cart.push({n,p,q:1});save();toggleCart(true)}
-function save(){localStorage.setItem('emberCart',JSON.stringify(cart));render()}
-function render(){let c=cart.reduce((a,x)=>a+x.q,0),t=cart.reduce((a,x)=>a+x.p*x.q,0);count.textContent=c;total.textContent='Rs '+t.toLocaleString();lines.innerHTML=cart.length?cart.map((x,i)=>`<div class="line"><span>${x.n} × ${x.q}</span><span>Rs ${(x.p*x.q).toLocaleString()} <button onclick="cart.splice(${i},1);save()">✕</button></span></div>`).join(''):'<p>Your cart is empty — add something flame-grilled.</p>';wa.href='https://wa.me/?text='+encodeURIComponent('Assalamualaikum COMMANDER EMBER Burger, my order:\n'+cart.map(x=>x.n+' x'+x.q+' - Rs '+(x.p*x.q)).join('\n')+'\nTotal: Rs '+t)}
-function toggleCart(open){drawer.classList.toggle('open',open===true?true:undefined)}
-render();
-const layers=[...document.querySelectorAll('.layer')],wrap=document.getElementById('stageWrap');
-function clamp(v){return Math.max(0,Math.min(1,v))}
-function ease(t){return 1-Math.pow(1-t,3)}
-function onScroll(){const r=wrap.getBoundingClientRect(),total=wrap.offsetHeight-innerHeight,p=clamp(-r.top/total);
-layers.forEach((el,i)=>{const local=ease(clamp(p*1.55-i*0.09)),from=+el.dataset.from,to=+el.dataset.to;el.style.transform='translate(-50%,'+(from+(to-from)*local)+'px)';el.classList.toggle('landed',local>0.98)});
-const pour=clamp((p-0.62)/0.3);sauceStream.style.transform='scaleY('+pour+')';sauceStream.style.opacity=pour>0&&pour<1?1:0;sauceDrop.style.opacity=pour;sauceDrop.style.transform='translate(-50%,'+(pour*46)+'px) scale('+(0.4+pour*0.6)+')';saucePool.style.opacity=clamp((p-0.8)/0.18);saucePool.style.transform='translate(-50%,0) scaleX('+(0.3+0.7*clamp((p-0.8)/0.18))+')';
-progressBar.style.width=(p*100)+'%';
-stageCaption.textContent=p<0.15?'The layers are floating. Scroll — they fall, top to bottom, and assemble.':p<0.62?'Falling… bun, lettuce, tomato, cheese, patty, base.':p<0.92?'Assembled. Now the ember sauce pours from the top…':'Assembled and sauced. That is a COMMANDER EMBER.';}
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-</script></body></html>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s,c){return (c||document).querySelector(s)}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
+function fmt(n){return "Rs " + n.toLocaleString("en-PK")}
+
+/* marquee */
+var words = "FLAME SMASHED <em>·</em> COMMANDER EMBER <em>·</em> TASTE THE FIRE <em>·</em> ";
+$("#marqueeTrack").innerHTML = "<span>"+words.repeat(3)+"</span><span>"+words.repeat(3)+"</span>";
+
+/* ember particles */
+if(!reduced){
+  var sticky = $("#heroSticky");
+  for(var i=0;i<22;i++){
+    var d=document.createElement("i"); d.className="ember-dot";
+    var s=3+Math.random()*5;
+    d.style.width=d.style.height=s+"px";
+    d.style.left=(18+Math.random()*64)+"%";
+    d.style.bottom=(6+Math.random()*22)+"%";
+    d.style.animationDuration=(3.4+Math.random()*4)+"s";
+    d.style.animationDelay=(Math.random()*5)+"s";
+    sticky.appendChild(d);
+  }
+}
+
+/* ---------- scroll-driven hero: layers FALL, then sauce pours ---------- */
+var heroScroll=$(".hero-scroll"), stage=$("#burgerStage"), word=$("#heroWord"),
+    copy=$("#heroCopy"), cta=$("#heroCta"), hint=$("#scrollHint"), hintText=$("#hintText"),
+    sauceStream=$("#sauceStream"), sauceCap=$("#sauceCap"), sauceDrop=$("#sauceDrop"),
+    sauceTag=$("#sauceTag"), impactRing=$("#impactRing"),
+    layers=$$("#burgerStage .layer"), tags=$$(".layer-tag"), dots=$$("#scrollHint .dots i");
+/* builder keeps its own centred stack */
+var assembled={"bun-top":17,"lettuce":12.5,"onion":8.5,"pickle":4,"patty":-5,"bun-bottom":-13};
+/* hero: every layer starts floating high and FALLS DOWN onto the one below.
+   offsets are % of stage height; bottom bun never moves, everything lands on it. */
+var startY={"bun-top":-7,"lettuce":-4.5,"onion":-2.5,"pickle":-1.2,"patty":-0.4,"bun-bottom":0};
+var finalY={"bun-top":23,"lettuce":19,"onion":15,"pickle":11,"patty":7,"bun-bottom":0};
+var tilt={"bun-top":-2.2,"lettuce":1.6,"onion":-1.4,"pickle":1.8,"patty":-0.8,"bun-bottom":0};
+/* fall windows in scroll progress: patty first, top bun last */
+var fallWin={"patty":[0.02,0.16],"pickle":[0.14,0.28],"onion":[0.26,0.40],
+             "lettuce":[0.38,0.52],"bun-top":[0.50,0.66],"bun-bottom":null};
+var stackOrder=["bun-top","lettuce","onion","pickle","patty","bun-bottom"]; /* top -> bottom */
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+function seg(p,a,b){return clamp((p-a)/(b-a),0,1)}
+/* gravity fall: accelerate down, then a squash-and-rebound landing */
+function fallState(p,k){
+  var w=fallWin[k];
+  if(!w) return {prog:1,squash:0,rebound:0,falling:0};
+  var t=seg(p,w[0],w[1]);
+  if(t<=0) return {prog:0,squash:0,rebound:0,falling:0};
+  if(t<0.82){ var f=t/0.82; return {prog:Math.pow(f,1.9),squash:0,rebound:0,falling:f}; }
+  var b=(t-0.82)/0.18, s=Math.sin(b*Math.PI);
+  var dist=finalY[k]-startY[k];
+  return {prog:1,squash:s,rebound:s*Math.min(1.7,dist*0.07),falling:1};
+}
+/* sauce splash droplets at the impact point on the bun */
+var splashDots=[];
+(function(){
+  var angles=[-155,-125,-100,-75,-50,-28,205,235,262,290,318,342];
+  angles.forEach(function(a,i){
+    var d=document.createElement("i"); d.className="splash-dot";
+    var sz=1.1+((i*37)%10)/10*1.5;
+    d.style.width=d.style.height=sz+"%";
+    d.setAttribute("data-a",a);
+    d.setAttribute("data-d",String(9+((i*53)%10)*1.5));
+    stage.appendChild(d); splashDots.push(d);
+  });
+})();
+if(reduced){ heroScroll.style.height="100svh"; }
+var ticking=false, lastHint="";
+function renderHero(){
+  ticking=false;
+  var rect=heroScroll.getBoundingClientRect();
+  var total=heroScroll.offsetHeight-window.innerHeight;
+  var p=reduced?1:(total>0?clamp(-rect.top/total,0,1):1);
+  var H=stage.offsetHeight;
+  /* --- layers fall one by one --- */
+  var states={}, impacts={};
+  stackOrder.forEach(function(k){ states[k]=fallState(p,k); impacts[k]=states[k].squash; });
+  var maxImpact=0;
+  layers.forEach(function(l){
+    var k=l.getAttribute("data-l"), st=states[k];
+    /* layers below absorb the landing of everything above them */
+    var below=0;
+    for(var i=0;i<stackOrder.indexOf(k);i++) below+=impacts[stackOrder[i]];
+    var squash=st.squash+below*0.35;
+    if(st.squash>maxImpact) maxImpact=st.squash;
+    var bob=(st.prog<1&&st.falling===0)?Math.sin(p*46+stackOrder.indexOf(k)*1.7)*0.28:0;
+    var y=startY[k]+(finalY[k]-startY[k])*st.prog-st.rebound+bob+below*0.35;
+    var sway=(st.falling>0&&st.falling<1)?Math.sin(st.falling*Math.PI)*tilt[k]*0.7:0;
+    var r=tilt[k]*(1-st.prog)+sway;
+    var sx=1+squash*0.045, sy=1-squash*0.07;
+    l.style.transform="translateY("+(y/100*H).toFixed(1)+"px) rotate("+r.toFixed(2)+"deg) scale("+sx.toFixed(3)+","+sy.toFixed(3)+")";
+  });
+  impactRing.style.opacity=String(maxImpact*0.6);
+  impactRing.style.transform="translate(-50%,-50%) scale("+(0.55+maxImpact*0.75).toFixed(3)+")";
+  /* --- camera follows the stack down, then dives in at the end --- */
+  var cam=ease(seg(p,0,0.66));
+  var dive=ease(seg(p,0.88,1));
+  var mobile=window.innerWidth<620;
+  var scale=(1+cam*0.04)*(1+dive*(mobile?0.18:0.27));
+  var stageY=(-cam*11-dive*9)/100*H;
+  stage.style.transform="translateY("+stageY.toFixed(1)+"px) scale("+scale.toFixed(3)+")";
+  word.style.transform="scale("+(1+cam*0.12+dive*1.1).toFixed(3)+")";
+  word.style.opacity=String(1-dive*0.85);
+  /* --- sauce: stream falls from the top, lands on the bun, spreads, drips --- */
+  var descend=seg(p,0.68,0.76);              /* stream drops onto the bun */
+  var spread=seg(p,0.755,0.88);              /* coating spreads + drips run down */
+  var retract=seg(p,0.88,0.95);              /* stream thins and pulls back up */
+  var streamY, streamSX, streamOp;
+  if(retract>0){
+    streamY=-112*Math.pow(retract,1.6);
+    streamSX=0.6-0.38*retract;
+    streamOp=1-seg(retract,0.75,1);
+  }else{
+    streamY=-112*(1-Math.pow(descend,1.7));
+    streamSX=1-0.4*ease(spread);
+    streamOp=descend>0?1:0;
+  }
+  var wobble=(descend>=1&&retract===0)?Math.sin(p*110)*0.8:0;
+  sauceStream.style.opacity=String(streamOp);
+  sauceStream.style.transform="translateX(-50%) translateY("+streamY.toFixed(1)+"%) rotate("+wobble.toFixed(2)+"deg) scaleX("+streamSX.toFixed(3)+")";
+  var capE=1-Math.pow(1-spread,2.2);
+  sauceCap.style.opacity=String(clamp(spread*5,0,1));
+  sauceCap.style.clipPath="inset(0 0 "+((1-capE)*74).toFixed(1)+"% 0)";
+  sauceCap.style.transform="translateX(-50%) translateY("+((1-capE)*-1.2).toFixed(2)+"%) scale("+(0.20+0.80*capE).toFixed(3)+","+(0.30+0.70*capE).toFixed(3)+")";
+  /* splash burst the moment the stream hits the bun */
+  var burst=seg(p,0.755,0.83);
+  splashDots.forEach(function(d){
+    var a=+d.getAttribute("data-a")*Math.PI/180, dist=+d.getAttribute("data-d");
+    var bx=Math.cos(a)*dist*burst, by=Math.sin(a)*dist*0.62*burst+burst*burst*4.5;
+    d.style.opacity=String(burst>0&&burst<1?Math.sin(burst*Math.PI)*0.95:0);
+    d.style.transform="translate(calc(-50% + "+(bx/100*stage.offsetWidth).toFixed(1)+"px), calc(-50% + "+(by/100*H).toFixed(1)+"px)) scale("+(1-burst*0.45).toFixed(2)+")";
+  });
+  /* last droplet falls after the stream pulls away */
+  var drop=seg(p,0.905,0.965);
+  sauceDrop.style.opacity=String(drop>0&&drop<1?Math.sin(Math.min(drop*1.15,1)*Math.PI):0);
+  sauceDrop.style.transform="translateX(-50%) translateY("+((-0.10+Math.pow(drop,1.8)*0.105)*H).toFixed(1)+"px) scale("+(1.25-drop*0.35).toFixed(2)+")";
+  sauceTag.style.opacity=String(clamp(seg(p,0.78,0.86),0,1)*(1-dive));
+  /* --- labels pop in as each layer lands --- */
+  tags.forEach(function(t){
+    var k=t.getAttribute("data-for"), w=fallWin[k];
+    var landed=w?seg(p,w[1]-0.03,w[1]+0.03):1;
+    t.style.opacity=String(landed*(1-seg(p,0.70,0.78)));
+  });
+  var show=clamp((dive-0.15)/0.7,0,1);
+  copy.style.opacity=String(show);
+  copy.style.transform="translateY("+((1-show)*34)+"px)";
+  cta.style.opacity=String(show);
+  cta.style.pointerEvents=show>0.6?"auto":"none";
+  cta.inert=show<=0.6;
+  cta.style.visibility=show>0.05?"visible":"hidden";
+  copy.style.visibility=show>0.05?"visible":"hidden";
+  hint.style.opacity=String(clamp(1-seg(p,0.85,0.92),0,1));
+  var hintLabel=p<0.66?"SCROLL — WATCH IT FALL":(p<0.88?"SAUCE TIME":"TASTE THE FIRE");
+  if(hintLabel!==lastHint){ hintText.textContent=hintLabel; lastHint=hintLabel; }
+  var di=p<0.66?0:(p<0.88?1:2);
+  dots.forEach(function(d,i){d.className=i===di?"on":""});
+}
+function onScroll(){ if(!ticking){ticking=true;requestAnimationFrame(renderHero)} }
+window.addEventListener("scroll",onScroll,{passive:true});
+window.addEventListener("resize",onScroll);
+renderHero();
+
+/* cursor tilt on stage (desktop) */
+if(!reduced && window.matchMedia("(pointer:fine)").matches){
+  $("#heroSticky").addEventListener("mousemove",function(e){
+    var x=(e.clientX/window.innerWidth-.5)*10, y=(e.clientY/window.innerHeight-.5)*7;
+    layers.forEach(function(l,i){
+      l.style.translate=(x*(i-2.5)*0.35)+"px "+(y*(i-2.5)*0.22)+"px";
+    });
+  });
+}
+
+/* reveal on scroll */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)} });
+},{threshold:0.05,rootMargin:"0px 0px 30% 0px"});
+$$(".reveal").forEach(function(el){io.observe(el)});
+setTimeout(function(){$$(".reveal").forEach(function(el){el.classList.add("in")})},5000);
+
+/* menu overlay */
+var overlay=$("#menuOverlay");
+$("#menuBtn").addEventListener("click",function(){overlay.classList.toggle("open");overlay.inert=!overlay.classList.contains("open")});
+$$("a",overlay).forEach(function(a){a.addEventListener("click",function(){overlay.classList.remove("open");overlay.inert=true})});
+
+/* ---------- sides & drinks ---------- */
+var sides=[
+ {n:"Ember Loaded Fries",d:"Cheese sauce, jalapeños, herbs, smoky crumble.",p:549,img:"__IMG10__"},
+ {n:"Crispy Chicken Strips",d:"Buttermilk strips with ember mayo dip.",p:499,t:"CS"},
+ {n:"Onion Rings",d:"Golden, crunchy, smoked paprika dust.",p:349,t:"OR"},
+ {n:"Grilled Corn Ribs",d:"Charred corn, butter, chilli salt.",p:399,t:"CR"}
+];
+var drinks=[
+ {n:"Mint Cooler",d:"Fresh mint, lemon, soda over crushed ice.",p:249,t:"MC"},
+ {n:"Ember Cola Float",d:"Chilled cola crowned with vanilla soft serve.",p:299,t:"CF"},
+ {n:"Cold Coffee Shake",d:"Double-shot espresso blended thick.",p:449,t:"CC"},
+ {n:"Fresh Lime Soda",d:"Sweet or salted — your call.",p:199,t:"LS"}
+];
+function renderList(el,items){
+  el.innerHTML=items.map(function(it){
+    var thumb=it.img?'<img src="'+it.img+'" alt="'+it.n+'" loading="lazy">':'<div class="thumb">'+it.t+'</div>';
+    return '<div class="list-item reveal in">'+thumb+
+      '<div><h3>'+it.n+'</h3><p>'+it.d+'</p></div><div class="sp"></div>'+
+      '<span class="price">'+fmt(it.p)+'</span>'+
+      '<button class="plus-btn" data-add="'+it.n+'" data-price="'+it.p+'" aria-label="Add '+it.n+'">+</button></div>';
+  }).join("");
+}
+renderList($("#sidesList"),sides);
+renderList($("#drinksList"),drinks);
+
+/* ---------- builder ---------- */
+var buildLayers=$$("#buildStage .layer");
+function layoutBuilder(){
+  var H=$("#buildStage").offsetHeight;
+  buildLayers.forEach(function(l){
+    var k=l.getAttribute("data-l");
+    l.style.transform="translateY("+(assembled[k]/100*H)+"px)";
+  });
+}
+layoutBuilder(); window.addEventListener("resize",layoutBuilder);
+
+var patty={name:"Single Smash",price:649};
+function buildTotal(){
+  var total=patty.price, parts=[patty.name];
+  $$("#layerChips .chip.on").forEach(function(c){ total+=+c.dataset.price; if(+c.dataset.price)parts.push(c.textContent.replace(/\+.*/,"").trim()); });
+  $$("#extraChips .chip.on").forEach(function(c){ total+=+c.dataset.price; parts.push(c.dataset.extra); });
+  $("#buildPrice").textContent=total.toLocaleString("en-PK");
+  return {total:total,label:"Custom Burger ("+parts.join(", ")+")"};
+}
+$$("#pattyChips .chip").forEach(function(c){
+  c.addEventListener("click",function(){
+    $$("#pattyChips .chip").forEach(function(x){x.classList.remove("on")});
+    c.classList.add("on"); patty={name:c.dataset.name,price:+c.dataset.price}; buildTotal();
+  });
+});
+$$("#layerChips .chip").forEach(function(c){
+  c.addEventListener("click",function(){
+    c.classList.toggle("on");
+    var layer=$('#buildStage .layer[data-build="'+c.dataset.layer+'"]');
+    if(layer) layer.classList.toggle("off",!c.classList.contains("on"));
+    buildTotal();
+  });
+});
+$$("#extraChips .chip").forEach(function(c){
+  c.addEventListener("click",function(){ c.classList.toggle("on"); buildTotal(); });
+});
+buildTotal();
+
+/* ---------- cart ---------- */
+var cart={}; /* name -> {price, qty} */
+var drawer=$("#drawer"), scrim=$("#scrim"), toastEl=$("#toast"), toastTimer=null;
+function toast(msg){
+  toastEl.textContent=msg; toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toastEl.classList.remove("show")},2400);
+}
+function cartCount(){ return Object.keys(cart).reduce(function(s,k){return s+cart[k].qty},0) }
+function cartSubtotal(){ return Object.keys(cart).reduce(function(s,k){return s+cart[k].qty*cart[k].price},0) }
+function renderCart(){
+  var names=Object.keys(cart), box=$("#cartItems");
+  var badge=$("#cartCount"), n=cartCount();
+  badge.textContent=n; badge.classList.toggle("on",n>0);
+  if(!names.length){
+    box.innerHTML='<div class="cart-empty">Your tray is empty.<br>Add a burger and let the fire do the rest.</div>';
+  }else{
+    box.innerHTML=names.map(function(name){
+      var it=cart[name];
+      return '<div class="cart-line"><div><h4>'+name+'</h4><div class="unit">'+fmt(it.price)+' each</div></div>'+
+        '<div class="qty"><button data-dec="'+name+'" aria-label="Remove one">−</button><b>'+it.qty+'</b>'+
+        '<button data-inc="'+name+'" aria-label="Add one">+</button></div>'+
+        '<div class="line-total">'+fmt(it.price*it.qty)+'</div></div>';
+    }).join("");
+  }
+  var sub=cartSubtotal(), tax=Math.round(sub*0.05);
+  $("#subTotal").textContent=fmt(sub);
+  $("#taxTotal").textContent=fmt(tax);
+  $("#grandTotal").textContent=fmt(sub+tax);
+  $$("[data-inc]",box).forEach(function(b){b.addEventListener("click",function(){cart[b.dataset.inc].qty++;renderCart()})});
+  $$("[data-dec]",box).forEach(function(b){b.addEventListener("click",function(){
+    var k=b.dataset.dec; cart[k].qty--; if(cart[k].qty<=0)delete cart[k]; renderCart();
+  })});
+}
+function addToCart(name,price){
+  if(!cart[name]) cart[name]={price:price,qty:0};
+  cart[name].qty++; renderCart();
+  toast(name+" added to your order");
+  $("#orderDone").style.display="none"; $("#drawerFoot").style.display="";
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-add]");
+  if(b) addToCart(b.dataset.add,+b.dataset.price);
+});
+$("#addCustom").addEventListener("click",function(){
+  var b=buildTotal(); addToCart(b.label,b.total); openCart();
+});
+function openCart(){ drawer.classList.add("open"); scrim.classList.add("open"); drawer.inert=false; }
+function closeCart(){ drawer.classList.remove("open"); scrim.classList.remove("open"); drawer.inert=true; }
+$("#cartBtn").addEventListener("click",openCart);
+$("#closeCart").addEventListener("click",closeCart);
+scrim.addEventListener("click",closeCart);
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"){closeCart();overlay.classList.remove("open");overlay.inert=true} });
+
+$("#placeOrder").addEventListener("click",function(){
+  if(!cartCount()){ toast("Add something tasty first"); return; }
+  var total=$("#grandTotal").textContent;
+  $("#orderDoneText").textContent="Total "+total+" · Your stack is on the grill. Show this screen at the counter to collect.";
+  $("#orderDone").style.display="block";
+  cart={}; renderCart();
+  toast("Order placed — see you at the counter");
+});
+$("#copyOrder").addEventListener("click",function(){
+  if(!cartCount()){ toast("Your tray is empty"); return; }
+  var lines=["COMMANDER EMBER — ORDER"];
+  Object.keys(cart).forEach(function(k){ lines.push(cart[k].qty+" × "+k+" — "+fmt(cart[k].qty*cart[k].price)); });
+  lines.push("Total (incl. demo tax): "+$("#grandTotal").textContent);
+  var text=lines.join("\n");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast("Order copied")},function(){toast(text)});
+  }else{ toast("Copy not available in this browser"); }
+});
+renderCart();
+})();
+</script>
+<script src="imgs0.js"></script><script src="imgs1.js"></script><script src="imgs2.js"></script><script src="imgs3.js"></script><script>(function(){function fix(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG(\d+)__/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&st.indexOf('__IMG')>-1)el.setAttribute('style',st.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||'';}));});}document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);})();</script></body>
+</html>
